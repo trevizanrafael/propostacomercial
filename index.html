@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposta Comercial - PAC Digital - FoodTech</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Cores FoodTech IDV */
+      --primary: #0A73C9;
+      --primary-dark: #075290;
+      --secondary: #222222;
+      --bg-main: #F4F5F7;
+      --bg-card: #FFFFFF;
+      --hover: #DCEEFF;
+      
+      /* Status */
+      --success: #16A34A;
+      --warning: #F59E0B;
+      --error: #DC2626;
+      
+      /* Textos e Bordas */
+      --text-main: #222222;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-card);
+      line-height: 1.6;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    header {
+      background: var(--secondary);
+      color: #ffffff;
+      padding: 40px 40px 35px 40px;
+      position: relative;
+      border-bottom: 4px solid var(--primary);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .brand-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    header p {
+      color: #94A3B8;
+      font-size: 1.05rem;
+      font-weight: 400;
+      max-width: 600px;
+    }
+
+    .company-header-info {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: #CBD5E1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .company-header-info strong {
+      color: #F8FAFC;
+      font-weight: 500;
+    }
+
+    /* Meta Grid with Editable Input Fields */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      background: var(--bg-card);
+      padding: 30px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-item label {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .editable-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background-color: var(--bg-main);
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .editable-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: var(--bg-card);
+      box-shadow: 0 0 0 3px var(--hover);
+    }
+
+    .content-padding {
+      padding: 40px;
+    }
+
+    .intro-card {
+      background: var(--hover);
+      border-left: 4px solid var(--primary);
+      padding: 24px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 40px;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      line-height: 1.7;
+    }
+
+    .intro-card strong {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: 40px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    h2::before {
+      content: "";
+      display: block;
+      width: 12px;
+      height: 12px;
+      background-color: var(--primary);
+      border-radius: 2px;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 8px;
+      transition: border-color 0.2s ease;
+    }
+    
+    .feature-item:hover {
+      border-color: var(--primary);
+    }
+
+    .feature-icon {
+      background: var(--hover);
+      color: var(--primary);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .feature-text strong {
+      display: block;
+      color: var(--secondary);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .feature-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Pricing Cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .pricing-card.popular {
+      border: 2px solid var(--primary);
+      box-shadow: 0 8px 24px -8px rgba(10, 115, 201, 0.15);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      right: 24px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .plan-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .plan-price {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .plan-price span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .plan-setup {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .plan-features-list {
+      list-style: none;
+      flex-grow: 1;
+    }
+
+    .plan-features-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+
+    .plan-features-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Comparison Table */
+    .table-container {
+      overflow-x: auto;
+      margin-bottom: 40px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.01);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--bg-main);
+      color: var(--secondary);
+      padding: 16px 20px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      color: var(--secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: var(--hover);
+    }
+
+    .check-icon {
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Detail Cards */
+    .detail-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .detail-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-list {
+      padding-left: 20px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .info-list li {
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    
+    .info-list strong {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Acceptance Form & Signature Box */
+    .acceptance-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 30px;
+      margin-top: 40px;
+    }
+    
+    .acceptance-box h2 {
+      margin-top: 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .signature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .signature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .signature-line-box {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    
+    .signature-line-box strong {
+      color: var(--secondary);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-main);
+    }
+    
+    footer strong {
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    @media print {
+      body { padding: 0; background: #ffffff; }
+      .container { box-shadow: none; border: none; border-radius: 0; }
+      .editable-input { border: none; border-bottom: 1px solid #CBD5E1; border-radius: 0; padding: 4px 0; background: transparent; }
+      .intro-card, .acceptance-box { background: #ffffff !important; border: 1px solid #CBD5E1 !important; }
+      .feature-item, .pricing-card, .detail-card, .signature-card { border: 1px solid #CBD5E1 !important; break-inside: avoid; }
+      header { background: #222222 !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div class="brand-title">FoodTech Consultoria em Qualidade e Segurança Alimentar</div>
+    </div>
+    <h1>PROPOSTA COMERCIAL & TÉCNICA</h1>
+    <p>Sistema PAC Digital — Gestão Integrada de Autocontrole e Conformidade Regulatória</p>
+
+    <div class="company-header-info">
+      <div><strong>Razão Social:</strong> FoodTech Consultoria em Qualidade e Segurança Alimentar</div>
+      <div><strong>CNPJ:</strong> 46.390.469/0001-85</div>
+      <div><strong>Endereço:</strong> Rua Dourados, 324, Bataguassu – MS</div>
+      <div><strong>Contato:</strong> (18) 99650-7371 | contato@foodtech.net.br</div>
+    </div>
+  </header>
+
+  <!-- META GRID COM CAMPOS EDITÁVEIS PARA DADOS DO CLIENTE -->
+  <div class="meta-grid">
+    <div class="meta-item">
+      <label for="cliente_nome">Cliente / Razão Social</label>
+      <input type="text" id="cliente_nome" class="editable-input" placeholder="Digite a Razão Social do Cliente" value="Empresa Cliente Exemplo Ltda">
+    </div>
+    <div class="meta-item">
+      <label for="cliente_ac">A/C (Atenção / Responsável)</label>
+      <input type="text" id="cliente_ac" class="editable-input" placeholder="Nome do Responsável / Qualidade" value="A/C Gestão de Qualidade / Diretoria">
+    </div>
+    <div class="meta-item">
+      <label for="proposta_num">Proposta Nº</label>
+      <input type="text" id="proposta_num" class="editable-input" value="PAC-2026-0813-V3">
+    </div>
+    <div class="meta-item">
+      <label for="proposta_data">Data de Emissão & Validade</label>
+      <input type="text" id="proposta_data" class="editable-input" value="13/08/2026 (Validade: 30 dias)">
+    </div>
+  </div>
+
+  <div class="content-padding">
+    <div class="intro-card">
+      <strong>Apresentação da Solução:</strong><br>
+      A <strong>FoodTech Consultoria em Qualidade e Segurança Alimentar</strong> apresenta o <strong>PAC Digital</strong>, uma plataforma especialista desenvolvida para transformar e automatizar a gestão dos Programas de Autocontrole (PAC/BPF/APPCC/PPHO) em indústrias reguladas (MAPA/ANVISA). O sistema elimina o uso de formulários físicos em papel, otimiza rotinas de monitoramento em tempo real e garante prontidão em auditorias com inteligência artificial e assessoria jurídica/legal especializada.
+    </div>
+
+    <h2>1. Funcionalidades Nativas (Inclusas em Todos os Pacotes)</h2>
+    <p style="margin-bottom: 15px; font-size: 0.9rem; color: var(--text-muted);">
+      Todos os pacotes garantem acesso completo à plataforma PAC Digital e às seguintes funcionalidades:
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">✓</div>
+        <div class="feature-text">
+          <strong>Cadastro de Estabelecimento, Ingredientes e Produtos</strong>
+          <p>Gestão completa de unidades industriais, linhas de produção, ingredientes, matérias-primas e fichas técnicas.</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">✓</div>
+        <div class="feature-text">
+          <strong>IA para Verificação de Rótulos e Documentos</strong>
+          <p>Inteligência Artificial avançada para verificação e validação de rótulos, laudos e documentos normativos.</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">✓</div>
+        <div class="feature-text">
+          <strong>Gestão Documental do PAC com Aprovação</strong>
+          <p>Cadastro, versionamento e fluxo formal de aprovação digital de documentos relativos ao PAC.</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">✓</div>
+        <div class="feature-text">
+          <strong>Planos de Monitoramento & Planos de Ação</strong>
+          <p>Cadastro de itens avaliados, frequências de monitoramento, limites críticos e geração automática de Planos de Ação.</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">📸</div>
+        <div class="feature-text">
+          <strong>Inclusão de Fotos e Anexos Comprobatórios</strong>
+          <p>Possibilidade de inclusão de fotos e anexos comprobatórios nos monitoramentos para evidência auditável.</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">📱</div>
+        <div class="feature-text">
+          <strong>Acesso por Dispositivos Móveis</strong>
+          <p>Acesso prático via smartphones e tablets para execução rápida de rotinas no chão de fábrica.</p>
+        </div>
+      </div>
+
+      <div class="feature-item" style="grid-column: 1 / -1;">
+        <div class="feature-icon">⚖️</div>
+        <div class="feature-text">
+          <strong>Suporte Técnico e Jurídico/Legal Especializado</strong>
+          <p>Atendimento duplo: suporte técnico ao sistema e consultoria jurídica/legal especializada em regulação sanitária.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>2. Planos e Opções de Investimento</h2>
+    <div class="pricing-grid">
+      
+      <!-- Plano Básico -->
+      <div class="pricing-card">
+        <div class="plan-name">Básico</div>
+        <div class="plan-price">R$ 300 <span>/mês</span></div>
+        <div class="plan-setup">Sem taxa de implantação</div>
+        <ul class="plan-features-list">
+          <li><strong>3 Usuários</strong> inclusos</li>
+          <li><strong>3.000 Monitoramentos</strong> por mês</li>
+          <li>Acesso a todas as funcionalidades do sistema</li>
+          <li>Módulo de IA para Rótulos e Documentos</li>
+          <li>Possibilidade de inclusão de fotos e anexos</li>
+          <li>Acesso por dispositivos móveis</li>
+          <li><strong>Suporte Técnico:</strong> Chamados por texto em até <strong>48h</strong></li>
+          <li>Suporte jurídico/legal básico incluso</li>
+        </ul>
+      </div>
+
+      <!-- Plano Intermediário -->
+      <div class="pricing-card popular">
+        <div class="popular-badge">Mais Recomendado</div>
+        <div class="plan-name">Intermediário</div>
+        <div class="plan-price">R$ 500 <span>/mês</span></div>
+        <div class="plan-setup" style="color: var(--success);">PAC Padrão Incluso (Pronto para Uso)</div>
+        <ul class="plan-features-list">
+          <li>Até <strong>10 Usuários</strong> simultâneos</li>
+          <li><strong>10.000 Monitoramentos</strong> por mês</li>
+          <li><strong>PAC Padrão Pré-carregado:</strong> Dados do setor pré-configurados (itens avaliados, frequências, planos de ação)</li>
+          <li>Módulo de IA para Rótulos e Documentos</li>
+          <li>Inclusão de fotos e anexos nos monitoramentos</li>
+          <li><strong>Suporte Prioritário:</strong> Chat Online ao vivo + Chamados em até <strong>24h</strong></li>
+          <li>Suporte jurídico/legal especializado</li>
+        </ul>
+      </div>
+
+      <!-- Plano Avançado -->
+      <div class="pricing-card">
+        <div class="plan-name">Avançado</div>
+        <div class="plan-price">R$ 1.500 <span>/mês</span></div>
+        <div class="plan-setup">+ R$ 3.500,00 Implantação (taxa única)</div>
+        <ul class="plan-features-list">
+          <li><strong>Usuários Ilimitados</strong></li>
+          <li><strong>Monitoramentos Ilimitados</strong></li>
+          <li><strong>PAC Padrão Pré-carregado</strong> pronto para uso</li>
+          <li><strong>50h de Consultoria de Implantação:</strong> Para ajustes no PAC próprio ou no PAC padrão</li>
+          <li><strong>10h/mês de Consultoria Especializada Exclusiva:</strong> Para alterações no PAC, apoio em fiscalizações, defesa de autos e recursos</li>
+          <li><strong>Suporte VIP:</strong> Telefone comercial + Chat Online + Chamados em até <strong>24h</strong></li>
+          <li>Suporte jurídico/legal especializado</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <h2>3. Matriz Comparativa de Recursos</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Recurso / Funcionalidade</th>
+            <th style="text-align: center;">Básico</th>
+            <th style="text-align: center;">Intermediário</th>
+            <th style="text-align: center;">Avançado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Limite de Usuários</strong></td>
+            <td style="text-align: center;">3 Usuários</td>
+            <td style="text-align: center;">Até 10 Usuários</td>
+            <td style="text-align: center; font-weight: bold; color: var(--success);">Ilimitados</td>
+          </tr>
+          <tr>
+            <td><strong>Volume de Monitoramentos / mês</strong></td>
+            <td style="text-align: center;">3.000 / mês</td>
+            <td style="text-align: center;">10.000 / mês</td>
+            <td style="text-align: center; font-weight: bold; color: var(--success);">Ilimitados</td>
+          </tr>
+          <tr>
+            <td><strong>Fotos e Anexos nos Monitoramentos</strong></td>
+            <td style="text-align: center;" class="check-icon">✓</td>
+            <td style="text-align: center;" class="check-icon">✓</td>
+            <td style="text-align: center;" class="check-icon">✓</td>
+          </tr>
+          <tr>
+            <td><strong>PAC Padrão do Setor (Sistema Pronto para Usar)</strong></td>
+            <td style="text-align: center; color: var(--text-muted);">—</td>
+            <td style="text-align: center;" class="check-icon">✓</td>
+            <td style="text-align: center;" class="check-icon">✓</td>
+          </tr>
+          <tr>
+            <td><strong>Consultoria de Implantação Personalizada</strong></td>
+            <td style="text-align: center; color: var(--text-muted);">—</td>
+            <td style="text-align: center; color: var(--text-muted);">—</td>
+            <td style="text-align: center; font-weight: bold;">50 Horas (no Setup)</td>
+          </tr>
+          <tr>
+            <td><strong>Consultoria Jurídica / Regulatória Mensal</strong></td>
+            <td style="text-align: center;">Suporte Básico</td>
+            <td style="text-align: center; font-weight: bold;">Suporte Especializado</td>
+            <td style="text-align: center; font-weight: bold; color: var(--success);">Suporte Especializado + 10h/mês Exclusivas</td>
+          </tr>
+          <tr>
+            <td><strong>Canais de Atendimento e SLA</strong></td>
+            <td style="text-align: center;">Chamados (48h)</td>
+            <td style="text-align: center;">Chat + Chamados (24h)</td>
+            <td style="text-align: center; font-weight: bold;">Telefone + Chat + Chamados (24h)</td>
+          </tr>
+          <tr>
+            <td><strong>Investimento de Implantação (Setup)</strong></td>
+            <td style="text-align: center;">Isento</td>
+            <td style="text-align: center;">Isento</td>
+            <td style="text-align: center; font-weight: bold;">R$ 3.500,00</td>
+          </tr>
+          <tr>
+            <td><strong>Mensalidade Recorrente</strong></td>
+            <td style="text-align: center; font-weight: bold;">R$ 300,00</td>
+            <td style="text-align: center; font-weight: bold; color: var(--accent);">R$ 500,00</td>
+            <td style="text-align: center; font-weight: bold; color: var(--primary);">R$ 1.500,00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Diferenciais Estratégicos & Serviços Agregados</h2>
+    
+    <div class="detail-card">
+      <h3>⚡ PAC Padrão: Sistema Pronto para Ser Usado</h3>
+      <p style="font-size: 0.9rem; color: var(--text-dark);">
+        Disponível nos pacotes Intermediário e Avançado, o <strong>PAC Padrão</strong> entrega o sistema "recheado" com um conjunto de dados pré-cadastrados (itens avaliados, frequências de monitoramento, planos de ação) exatamente como cobrado pela fiscalização para o seu tipo de indústria. Isso deixa o <strong>Sistema PAC Digital pronto para ser usado imediatamente</strong>, eliminando dores de cabeça no cadastro inicial.
+      </p>
+    </div>
+
+    <div class="detail-card">
+      <h3>⚖️ Suporte Jurídico/Legal Especializado & Horas Exclusivas</h3>
+      <p style="font-size: 0.9rem; color: var(--text-dark);">
+        Todos os planos contam com suporte jurídico/legal. Nos planos Intermediário e Avançado, este suporte é <strong>Especializado</strong> em regulação sanitária (MAPA/ANVISA). Adicionalmente, o <strong>Pacote Avançado inclui 10 horas mensais exclusivas de consultoria especializada</strong>, que podem ser utilizadas para eventuais necessidades de alterações no PAC, apoio em fiscalizações, defesa de autos de infração e recursos administrativos.
+      </p>
+    </div>
+
+    <h2>5. Condições Comerciais & Informações Complementares</h2>
+    <div class="detail-card">
+      <ul class="info-list">
+        <li><strong>Política de Excedentes (Planos Básico e Intermediário):</strong>
+          <ul>
+            <li><strong>Usuários Adicionais:</strong> R$ 50,00 / mês por usuário adicional.</li>
+            <li><strong>Excesso de Monitoramentos:</strong> R$ 50,00 / mês a cada 1.000 monitoramentos adicionais no mês.</li>
+          </ul>
+        </li>
+        <li><strong>Sem Fidelidade Contratual:</strong>
+          <ul>
+            <li>Não há fidelidade contratual. O usuário pode interromper o pagamento e cancelar sua assinatura a qualquer momento, sem multas, prazos de carência ou penalidades.</li>
+          </ul>
+        </li>
+        <li><strong>Consultoria de Implantação e Horas Mensais (Pacote Avançado):</strong>
+          <ul>
+            <li>As <strong>50 horas de implantação</strong> podem ser utilizadas para adaptação do PAC próprio da empresa ou ajustes no PAC padrão fornecido.</li>
+            <li>As <strong>10 horas mensais exclusivas</strong> cobrem necessidades contínuas de alterações no PAC, suporte em fiscalizações e defesas administrativas.</li>
+          </ul>
+        </li>
+        <li><strong>Faturamento e Reajuste:</strong> Cobrança mensal via boleto bancário ou PIX. Reajuste anual pelo índice IPCA/IBGE.</li>
+        <li><strong>Segurança e LGPD:</strong> Armazenamento em nuvem de alta segurança, backup diário automatizado e conformidade integral com a LGPD (Lei Nº 13.709/2018).</li>
+      </ul>
+    </div>
+
+    <!-- SEÇÃO DE ACEITE E FORMALIZAÇÃO COM CAMPOS EDITÁVEIS PARA DADOS DO CLIENTE -->
+    <div class="acceptance-box" id="formalizacao">
+      <h2>6. Aceite e Formalização do Pedido</h2>
+      <p style="font-size: 0.88rem; margin-bottom: 15px;">
+        Preencha os dados do cliente abaixo, selecione a opção de plano desejada e formalize o aceite:
+      </p>
+
+      <form onsubmit="event.preventDefault(); alert('Proposta formalizada com sucesso!');">
+        
+        <div class="form-row">
+          <div>
+            <label style="font-size: 0.78rem; font-weight: bold; color: var(--primary-dark);">Plano Selecionado:</label>
+            <select class="editable-input" id="plano_selecionado" style="margin-top: 4px;">
+              <option value="basico">Plano Básico — R$ 300,00/mês</option>
+              <option value="intermediario" selected>Plano Intermediário — R$ 500,00/mês (Mais Recomendado)</option>
+              <option value="avancado">Plano Avançado — R$ 1.500,00/mês + R$ 3.500,00 Implantação</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 0.78rem; font-weight: bold; color: var(--primary-dark);">Data Prevista para Início / Onboarding:</label>
+            <input type="text" class="editable-input" style="margin-top: 4px;" placeholder="DD/MM/AAAA" value="01/09/2026">
+          </div>
+        </div>
+
+        <div class="signature-grid">
+          <!-- Dados de Nossa Empresa (FoodTech) -->
+          <div class="signature-card">
+            <strong style="color: var(--primary); font-size: 0.95rem;">CONTRATADA (CONTRATO / PROPOSTA)</strong>
+            <p style="font-size: 0.82rem; color: var(--text-dark); margin-top: 8px; line-height: 1.4;">
+              <strong>FoodTech Consultoria em Qualidade e Segurança Alimentar</strong><br>
+              CNPJ: 46.390.469/0001-85<br>
+              Rua Dourados, 324, Bataguassu – MS<br>
+              Tel: (18) 99650-7371 | contato@foodtech.net.br
+            </p>
+            <div class="signature-line-box">
+              <strong>FOODTECH CONSULTORIA DE QUALIDADE</strong><br>
+              Departamento Comercial / Responsável Técnico
+            </div>
+          </div>
+
+          <!-- Campos Editáveis para Assinatura do Cliente -->
+          <div class="signature-card">
+            <strong style="color: var(--primary); font-size: 0.95rem;">CONTRATANTE (CLIENTE)</strong>
+            <div style="text-align: left; margin-top: 8px;">
+              <label style="font-size: 0.75rem; font-weight: bold; color: var(--text-muted);">Razão Social do Cliente:</label>
+              <input type="text" class="editable-input" placeholder="Razão Social completa" value="Empresa Cliente Exemplo Ltda" style="margin-bottom: 6px; padding: 4px 8px; font-size: 0.82rem;">
+              
+              <label style="font-size: 0.75rem; font-weight: bold; color: var(--text-muted);">CNPJ do Cliente:</label>
+              <input type="text" class="editable-input" placeholder="00.000.000/0001-00" value="12.345.678/0001-90" style="margin-bottom: 6px; padding: 4px 8px; font-size: 0.82rem;">
+
+              <label style="font-size: 0.75rem; font-weight: bold; color: var(--text-muted);">Representante Legal / Cargo:</label>
+              <input type="text" class="editable-input" placeholder="Nome do Representante e Cargo" value="João da Silva - Diretor Industrial" style="padding: 4px 8px; font-size: 0.82rem;">
+            </div>
+            <div class="signature-line-box">
+              <strong>ASSINATURA / DE ACORDO DO CLIENTE</strong><br>
+              Representante Legal do Cliente
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+  <footer>
+    <strong>FoodTech Consultoria em Qualidade e Segurança Alimentar</strong> | CNPJ 46.390.469/0001-85<br>
+    Rua Dourados, 324, Bataguassu – MS | (18) 99650-7371 | contato@foodtech.net.br
+  </footer>
+</div>
+
+</body>
+</html>
